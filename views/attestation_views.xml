@@ -1,0 +1,47 @@
+<odoo>
+
+    <!-- TREE VIEW -->
+    <record id="view_attestation_tree" model="ir.ui.view">
+        <field name="name">attestation.tree</field>
+        <field name="model">veganet.attestation</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id"/>
+                <field name="request_date"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_attestation_form" model="ir.ui.view">
+        <field name="name">attestation.form</field>
+        <field name="model">veganet.attestation</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <header>
+                    <button name="action_request" type="object" string="Demander"/>
+                    <button name="action_validate" type="object" string="Valider"  groups="veganet_entretien_moahmedcherif.group_hr_manager"/>
+                    <button name="action_reject" type="object" string="Rejeter"  groups="veganet_entretien_moahmedcherif.group_hr_manager"/>
+                    <button name="action_print_attestation"
+                            type="object"
+                            string="Imprimer PDF"
+                            class="btn-primary"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <field name="employee_id"/>
+                        <field name="status"/>
+                        <field name="request_date"/>
+                        <field name="validation_date"/>
+                        <field name="validity"/>
+                    </group>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+</odoo>

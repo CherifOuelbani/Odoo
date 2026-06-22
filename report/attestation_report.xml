@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Action PDF -->
+
+    <record id="action_report_attestation"
+            model="ir.actions.report">
+
+        <field name="name">Attestation de travail</field>
+        <field name="model">veganet.attestation</field>
+        <field name="report_type">qweb-pdf</field>
+
+        <field name="report_name">veganet_entretien_moahmedcherif.report_attestation_document</field>
+        <field name="report_file">veganet_entretien_moahmedcherif.report_attestation_document</field>
+
+        <field name="binding_model_id"
+               ref="model_veganet_attestation"/>
+
+        <field name="binding_type">report</field>
+
+    </record>
+
+
+    <!-- Template PDF -->
+
+    <template id="report_attestation_document"
+     t-name="veganet_entretien_moahmedcherif.report_attestation_document">
+
+        <t t-call="web.html_container">
+
+            <t t-foreach="docs" t-as="doc">
+
+                <t t-call="web.external_layout">
+
+                    <div class="page">
+
+                        <h2>Attestation de travail</h2>
+
+                        <p>
+                            Nous attestons que
+                            <strong>
+                                <span t-field="doc.employee_id.name"/>
+                            </strong>
+                            a demandé une attestation de travail.
+                        </p>
+
+                        <table class="table table-sm">
+
+                            <tbody>
+
+                                <tr>
+                                    <th>Nom et prénom</th>
+                                    <td>
+                                        <span t-field="doc.employee_id.name"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th>Date de demande</th>
+                                    <td>
+                                        <span t-field="doc.request_date"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th>Date de validation</th>
+                                    <td>
+                                        <span t-field="doc.validation_date"/>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </t>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>
